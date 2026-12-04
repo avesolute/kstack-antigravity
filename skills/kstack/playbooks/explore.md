@@ -1,0 +1,22 @@
+# Playbook: explore
+
+Compare directions, then wait for a pick before implementation.
+
+## Steps
+
+1. If product intent is unclear, read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) and settle a brief first.
+2. Read [`explore-directions`](../internals/explore-directions.md) and run it fully.
+3. Pause for the user’s pick. Do not start production implementation in this playbook.
+4. When the user chooses a direction or asks to build one, say that `build` is the next playbook and stop unless they already asked to continue.
+
+## Optional triggers
+
+| Trigger | Read |
+| --- | --- |
+| Representative content is missing and layouts cannot be judged | [`dxe-real-content-design`](../../dxe-real-content-design/SKILL.md) before finishing variants |
+| Variants are drowning in chrome | [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md) to quiet the comparison |
+| User wants clickable live A/B/C UI variants behind an instant switcher | [`prototype`](../../prototype/SKILL.md) to build and compare live variants before integrating |
+
+## Mutation
+
+May create an exploration artifact in the project’s conventional scratch location. Do not edit production UI until a later `build` run (or an explicit build ask in the same message after a pick).

@@ -1,0 +1,17 @@
+{
+  "name": "kstack",
+  "displayName": "kstack",
+  "version": "0.1.0-agy.1",
+  "description": "Design-engineering playbooks and web/ops UI craft (kstack + dxe by Karl Koch), wired with live variant prototyping (prototype) and hostile-data stress testing (break-ui) by Emil Kowalski.",
+  "author": {
+    "name": "Karl Koch & Emil Kowalski (Antigravity bundle)",
+    "url": "https://github.com/kemiljk/skills"
+  },
+  "homepage": "https://karlkoch.me/writing/introducing-kstack/",
+  "repository": "https://github.com/kemiljk/skills",
+  "suggestedPrompts": [
+    "Use kstack to deslop this screen and cut unnecessary chrome",
+    "Use kstack to explore 3 clickable layout variants for this toolbar",
+    "Use kstack to harden this workflow and stress-test it with worst-case data"
+  ]
+}

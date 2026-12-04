@@ -1,0 +1,34 @@
+{
+  "versionSuffix": "-agy.1",
+  "upstreams": {
+    "kstack": {
+      "repo": "https://github.com/kemiljk/skills.git",
+      "branch": "main",
+      "sha": "aae922784bec23185fc570babc95a8a443c5d1ee",
+      "committedAt": "2026-12-03",
+      "skillsSubdir": "skills",
+      "omitSkills": [
+        "dxe-apple-native-ui",
+        "dxe-android-native-ui",
+        "dxe-hiring-manager-bar",
+        "dxe-humane-functionalism",
+        "dxe-software-needs-hierarchy"
+      ],
+      "omitPaths": [
+        "skills/kstack/playbooks/portfolio.md",
+        "skills/kstack/evals"
+      ]
+    },
+    "emil": {
+      "repo": "https://github.com/emilkowalski/skills.git",
+      "branch": "main",
+      "sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "committedAt": "2026-12-02",
+      "skillsSubdir": "skills",
+      "includeSkills": [
+        "prototype",
+        "break-ui"
+      ]
+    }
+  }
+}
