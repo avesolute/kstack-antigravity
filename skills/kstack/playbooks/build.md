@@ -4,7 +4,7 @@ Implement a chosen or already-clear UI direction.
 
 ## Steps
 
-1. Read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) only when no brief, chosen exploration, or clear request exists. Otherwise treat what was supplied as the brief.
+1. Start with the auto kickoff, supplied brief, chosen exploration, or clear request. Resolve any open choice that would change the build before implementing the affected part.
 Steps 2–4 fill what the brief or approved design leaves open. Do not redo decisions it already settles.
 
 2. Read [`dxe-real-content-design`](../../dxe-real-content-design/SKILL.md) and test the structure with representative content.
@@ -14,7 +14,7 @@ Steps 2–4 fill what the brief or approved design leaves open. Do not redo deci
    - Web: [`dxe-semantic-html-first`](../../dxe-semantic-html-first/SKILL.md) then [`dxe-modern-css-html`](../../dxe-modern-css-html/SKILL.md)
    - Apple: [`dxe-apple-native-ui`](../../dxe-apple-native-ui/SKILL.md)
    - Android: [`dxe-android-native-ui`](../../dxe-android-native-ui/SKILL.md)
-6. Read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) when the UI saves, submits, deletes, or can be interrupted, and resolve what it promises.
+6. Read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) when the UI saves, submits, deletes, or can be interrupted, and resolve what it promises. If the feature spans UI and storage, implement one action through the real persistence boundary first. For example, save one named item through the UI, reload it in a fresh view, and check that the same item is there before building the remaining states. For a UI-only prototype, exercise the agreed prototype and identify the simulated boundary.
 7. Read [`dxe-prototype-to-production`](../../dxe-prototype-to-production/SKILL.md) and cover the empty, error, auth, and validation paths the scope touches.
 8. Read [`dxe`](../../dxe/SKILL.md) and run a **bounded** verify pass on the touched surfaces (`dxe quick` for one surface; `dxe fix` only if the user asked to fix during verify).
 
@@ -22,7 +22,9 @@ Steps 2–4 fill what the brief or approved design leaves open. Do not redo deci
 
 | Trigger | Read |
 | --- | --- |
-| No direction has been chosen yet and options would change the build | [`explore-directions`](../internals/explore-directions.md) then pause; do not build unpicked variants |
+| An unresolved product or design decision could change what gets built | [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) to settle that choice and record how to verify it |
+| Building a user-visible screen or component where composition, typography, or imagery is part of the deliverable | [Refine a rendered surface](../internals/visual-craft.md) on the first working render and carry the result into verification |
+| No direction has been chosen yet and options would change the build | Run [`explore-directions`](../internals/explore-directions.md). For visual options, use [visual judgement](../internals/visual-judgement.md) while forming them and compare their renders with the same content at matching viewport sizes before choosing. Continue with the chosen direction when the user picks or has delegated the choice. |
 | A Figma or design source must map onto existing tokens, primitives, or components | [`dxe-design-engineering`](../../dxe-design-engineering/SKILL.md) |
 | The change reaches an existing shared component and its callers | [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) to check reuse and compatibility |
 | Custom controls, icon-only actions, or hover-revealed actions | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |

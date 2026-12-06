@@ -30,21 +30,36 @@ function main(args) {
       if (!dir || dir.startsWith("-"))
         throw new Error("--skills-dir needs a path.");
       skillDirs.add(resolve(dir));
-    } else if (routes.has(arg) && !requestedRoute) {
+    } else if ((routes.has(arg) || arg === "auto") && !requestedRoute) {
       requestedRoute = arg;
     } else {
       throw new Error(
-        `Expected one route (${[...routes].join(", ")}) or --skills-dir <path>.`,
+        `Expected one route (auto, ${[...routes].join(", ")}) or --skills-dir <path>.`,
       );
     }
   }
 
   const required = new Set();
+  const workflowRequired = new Set();
   const platforms = new Map();
   const conditional = new Set();
   const missingInternal = new Set();
   const skillLink = /\]\(\.\.\/\.\.\/((?:dxe(?:-[a-z-]+)?|prototype|break-ui))\/SKILL\.md\)/g;
-  for (const route of requestedRoute ? [requestedRoute] : routes) {
+  if (!checkFile(join(stackDir, "scripts", "learning.mjs")))
+    missingInternal.add("scripts/learning.mjs");
+  if (!requestedRoute || requestedRoute === "auto") {
+    for (const file of ["internals/auto.md", "internals/pr-evidence.md", "internals/visual-craft.md"]) {
+      if (!checkFile(join(stackDir, file))) missingInternal.add(file);
+    }
+    if (!missingInternal.has("internals/auto.md")) {
+      const source = readFileSync(join(stackDir, "internals/auto.md"), "utf8");
+      for (const [, name] of source.matchAll(skillLink)) {
+        workflowRequired.add(name);
+        required.add(name);
+      }
+    }
+  }
+  for (const route of requestedRoute && requestedRoute !== "auto" ? [requestedRoute] : routes) {
     const playbook = join(stackDir, "playbooks", `${route}.md`);
     if (!checkFile(playbook)) {
       missingInternal.add(`playbooks/${route}.md`);
@@ -118,15 +133,20 @@ function main(args) {
     console.log(
       `Optional skills not installed (used only when a trigger applies): ${missingConditional.join(", ")}`,
     );
-  const blocking =
-    missingInternal.size || missingRequired.length || routesWithoutPlatform.length;
+  const blocking = missingInternal.size ||
+    (requestedRoute === "auto"
+      ? missingRequired.some((name) => workflowRequired.has(name))
+      : missingRequired.length || routesWithoutPlatform.length);
   if (missingCount || missingInternal.size) {
-    console.log("Full install: npx skills add kemiljk/skills --skill '*'");
-    console.log(
-      "Run in your project, or add -g to install globally. Choose the same agent.",
-    );
+    console.log("No skills were installed or configured.");
+    console.log("Optional full install from your project: npx skills add kemiljk/skills --skill '*'");
+    console.log("If you choose to install, select the same agent.");
   }
   if (blocking) return 1;
+  if (requestedRoute === "auto") {
+    console.log("Auto workflow files and kickoff skills are present. Check the selected playbook to see which specialists this job needs.");
+    return 0;
+  }
   console.log(
     "Every skill this scope needs is present. Discovery depends on your agent.",
   );

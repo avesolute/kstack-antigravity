@@ -82,12 +82,19 @@ def apply_integration_patches() -> None:
                 "| portfolio, hiring manager bar | `portfolio` |\n",
                 "",
             ),
-            (
-                "| `portfolio` | [playbooks/portfolio.md](playbooks/portfolio.md) | Hiring-manager portfolio review |\n",
-                "",
-            ),
         ],
     )
+    # Strip any portfolio route table row regardless of upstream description wording
+    kstack_text = kstack_md.read_text(encoding="utf-8")
+    kstack_clean = re.sub(
+        r"^\| `portfolio` \| \[playbooks/portfolio\.md\]\(playbooks/portfolio\.md\) \|.*\n",
+        "",
+        kstack_text,
+        flags=re.MULTILINE,
+    )
+    if kstack_clean != kstack_text:
+        kstack_md.write_text(kstack_clean, encoding="utf-8")
+        print(f"patched {kstack_md.relative_to(ROOT)} (stripped portfolio route)")
 
     explore_md = ROOT / "skills" / "kstack" / "playbooks" / "explore.md"
     patch_file(
@@ -116,20 +123,33 @@ def apply_integration_patches() -> None:
     )
 
     review_md = ROOT / "skills" / "kstack" / "playbooks" / "review.md"
-    patch_file(
-        review_md,
-        [
-            (
-                "## Mutation",
-                "## Optional triggers\n\n"
-                "| Trigger | Read |\n"
-                "| --- | --- |\n"
-                "| Review should actively stress-test the screen with hostile/worst-case realistic data | [`break-ui`](../../break-ui/SKILL.md) |\n\n"
-                "## Mutation",
-            )
-        ],
-        marker="../../break-ui/SKILL.md",
-    )
+    review_text = review_md.read_text(encoding="utf-8")
+    if "## Optional triggers" in review_text:
+        patch_file(
+            review_md,
+            [
+                (
+                    "\n## Mutation",
+                    "| Review should actively stress-test the screen with hostile/worst-case realistic data | [`break-ui`](../../break-ui/SKILL.md) |\n\n## Mutation",
+                )
+            ],
+            marker="../../break-ui/SKILL.md",
+        )
+    else:
+        patch_file(
+            review_md,
+            [
+                (
+                    "## Mutation",
+                    "## Optional triggers\n\n"
+                    "| Trigger | Read |\n"
+                    "| --- | --- |\n"
+                    "| Review should actively stress-test the screen with hostile/worst-case realistic data | [`break-ui`](../../break-ui/SKILL.md) |\n\n"
+                    "## Mutation",
+                )
+            ],
+            marker="../../break-ui/SKILL.md",
+        )
 
     doctor_mjs = ROOT / "skills" / "kstack" / "scripts" / "doctor.mjs"
     patch_file(

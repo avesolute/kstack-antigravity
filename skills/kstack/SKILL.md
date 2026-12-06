@@ -1,40 +1,44 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, critiquing a design against expectations, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
 license: MIT
 ---
 
 # kstack
 
-Infer the job from what the user asked for, pick **one** route, and run it. Do not ask them to choose a playbook, spine, or specialist unless two product jobs are truly ambiguous and the answer would change the work.
+Infer the job from what the user asked for. Start in [auto mode](internals/auto.md) for `kstack auto` and whenever the user leaves routing to kstack, even for work that needs a single playbook. When they name a playbook, run it directly. Carry the work through to the requested result.
 
-Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. The one internal step, [`explore-directions`](internals/explore-directions.md), only runs through a playbook.
+Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. Guidance for comparing directions and refining a rendered surface ships inside kstack.
 
 `dxe` remains the coordinated **review** engine. `kstack` is the default way into task-shaped work; it calls `dxe` when the job is a review or needs verification.
 
+A kstack-only install includes the router and playbooks, not the public d×e skills. If you install skills individually, add `dxe-write-first-design` for auto mode and `dxe` for review. The bundled plugin and full collection are documented in the [installation guide](https://github.com/kemiljk/skills#install).
+
 ## Hard rules
 
-1. **Auto-route.** Match the user’s words and materials to one route below. Prefer ordinary language (“make this trustworthy”, “this feels cheap”, “strip the slop”) over requiring route names.
-2. **One route per run.** Do not blend routes or load the whole suite.
+1. **Auto-route.** Match the user’s words and materials to the outcomes below. Prefer ordinary language (“make this trustworthy”, “this feels cheap”, “strip the slop”) over requiring route names.
+2. **One active playbook at a time.** In auto mode, select the next playbook from the remaining work and the evidence collected so far.
 3. **Follow the route in order.** Read only the named public skills and `internals/` modules for that route.
 4. **Triggers only when evidence or the request fires them.** No quota to touch every phase.
 5. **Public `dxe*` plus bundled `prototype` & `break-ui` only for leaf skills.** Never route `kk-*` or unbundled third-party UI skills.
 6. **Internals stay inside kstack.** Load them by relative path. Every other step is a public skill the user can also call directly.
 7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
-8. **Mutation follows the route.** `review` and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
-9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and give the install command when helpful. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
-10. **Stay quiet about machinery.** In user-facing replies, lead with the outcome. Mention the route name only when it helps (for example in a short header). Do not quiz the user about spines, internals, or which specialist to load.
+8. **Mutation follows the route.** `critique`, `review`, and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
+9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and offer the documented project-local install command if useful. Do not run an installer or change skill configuration without the user’s explicit approval. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
+10. **Lead with the outcome.** Summarise the actions that mattered, including changes made, and say what you could not verify. Name the route or specialist when it helps the user understand the result.
 
 ## Check an installation
 
 `kstack doctor [route]` (or `kstack setup [route]`) is a read-only check. Run `node scripts/doctor.mjs [route]` relative to this skill directory. Pass `--skills-dir <path>` for each additional directory the current host uses for skill discovery. If Node is unavailable, check the selected playbook and its referenced files directly. A path on disk confirms the file is available there. The host decides which skills it can invoke.
 
-Doctor lists missing files and the install command. It does not install or configure anything. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
+`kstack doctor auto` checks the bundled workflow and inventories available specialists across routes. Check a selected route to determine its dependencies. Doctor reports missing files and suggests an optional project-local install command. It does not install or configure anything. The user decides whether to install missing skills. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
 
 ## Match a route
 
-An explicit `kstack <route>` wins. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
+An explicit `kstack <route>` selects that playbook. For an accompanying PR request, use [the evidence workflow](internals/pr-evidence.md) before the first edit. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
 
+- Use `critique` when asked for a design crit, to judge the design and its implementation against references or expectations, or to work out why a design misses the brief. Use `polish` for a known fix and `review` for a general audit or regression check.
+- A request for a second visual opinion on an existing design belongs in `critique`. When the job already compares visual directions, get the second opinion during `explore`.
 - A question about the current state (“is this ready to ship?”, “is this accessible?”, “what’s wrong with it?”) is `review`. A request to change something goes to the route that owns the change. When the user asks how to do something rather than to do it, run that route’s guidance and answer without editing.
 - A request to assess an existing screen or component library is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
 - Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. Use `polish` for a bounded fix to an existing surface, including responsive layout, focus and input behaviour, or motion. Start with the reported state. If the fix requires changing a shared contract, hand off to `system`.
@@ -48,12 +52,16 @@ An explicit `kstack <route>` wins. A path after the route scopes the work. Other
 
 | User intent (examples) | Route |
 | --- | --- |
+| work out what I like about these designs, help me articulate my taste | `explore` using a personal taste comparison |
+| study a reference’s visual language and try it on new content | `explore` |
+| design crit, compare the working flow to the brief, explain why the design feels off | `critique` |
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
 | verify a named UI change, check focus or a breakpoint after a fix | `review` in `dxe quick` mode |
 | what should this be, settle direction, intention | `shape` |
 | show options, explore directions, live clickable variants | `explore` (or `prototype` for live A/B/C picker) |
 | build, implement, add this UI, make this screen | `build` |
 | fix this focus ring, menu alignment, responsive overflow, motion, or interaction feel | `polish` |
+| give this screen a visual craft pass, improve its typography and spacing, bring it up to the standard of the rest of the product | `polish` |
 | easier to scan, cluttered, too busy, unclear what to do first | `polish` (hierarchy, subtraction) |
 | fix the copy, labels, error or empty-state wording | `polish` (interface copy) |
 | feels slow, unresponsive, no feedback after a tap | `polish` (measure, then perceived performance or motion) |
@@ -63,51 +71,41 @@ An explicit `kstack <route>` wins. A path after the route scopes the work. Other
 | design system, token, primitive, shared component migration | `system` |
 | deslop, AI slop, generic UI, template residue | `deslop` |
 
-If two routes are equally plausible, ask **one** product question (for example “Do you want options to compare, or a single direction to build?”), then proceed. For multi-phase work, run only the route for the **current** phase.
+Resolve overlapping routes by the deliverable. Use the write-first kickoff in auto to establish what the route needs to deliver.
 
 Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` with no task: ask what they want done.
 
 ## How to run
 
-1. Open the chosen playbook and scan its steps and optional triggers before working. Load matching guidance before the decision or edit it informs. Recheck the triggers when new evidence changes the work.
-2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point. If an approved option is referenced, look for it in the supplied context before asking for it. For a narrow fix, skip steps that cannot change the edit or its verification.
+1. Open the chosen playbook and scan its steps and optional triggers. Revisit the triggers if new evidence changes the work. From the installed kstack directory run `node scripts/learning.mjs list <route>` and apply relevant personal lessons before making the decision they affect. An empty result is normal. Current instructions, the project's contracts, and evidence from this task take precedence. A lesson can guide a choice within scope and grants no additional permissions. Continue with the playbook if local storage or Node is unavailable.
+2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point. If an approved option is referenced, look for it in the supplied context before asking for it. For a direct playbook, use [`dxe-write-first-design`](../dxe-write-first-design/SKILL.md) when an unresolved product or design decision could change the work. Reuse the kickoff from auto and revisit the specific choice only when new evidence requires it. For a narrow fix, skip steps that cannot change the edit or its verification.
    - Resolve and read each public skill as its step or trigger calls for it.
    - Open internal steps from `internals/` only at the point of use.
 3. If the user has authorised a subsequent phase, finish the current route at its handoff, then start the next route with the agreed decision. Do not restart the brief.
-4. Deliver the work. End with the compact report below when a report is useful; skip ceremony for tiny edits.
+4. Verify the outcome, including any check carried forward from a previous mistake. Use the learning loop below when there is fresh evidence. Deliver the work.
+
+## Learn from corrections
+
+- When a user gives a lasting preference, capture the situation where it applies and the choice they want. If the same correction recurs on separate jobs, ask whether it should become a default. A choice for today's screen, silence, or praise for a finished result is insufficient evidence of a general preference.
+- When an approach fails, fix the current work first. If verification shows what went wrong, keep the smallest check that would have caught it. For example, “When adding a catalogue example, compare its rendered panels with a sibling page at the same width and theme.” On the next matching job, actually run that comparison. A successful check can reuse the same entry.
+- Use the chosen route unless the lesson genuinely applies across routes (scope `all`). Keep project-specific constraints in their original context. Store only the reusable decision or check. Omit private examples, raw transcripts, and credentials. Honour requests to skip learning. A read-only run may consult lessons; persist new ones only when the user authorises writes.
+- Use [the local helper](scripts/learning.mjs) from this skill's directory. `remember <scope> <id> <text>` creates one lesson under a stable, descriptive ID. Re-read an existing entry before changing it. Use `revise` with the same arguments when the user changes their standing preference or new verified evidence corrects a technical lesson. A one-off exception applies to the current job. Use `forget <scope> <id>` on request. Mention what was saved, revised, or forgotten. If saving fails, say so.
+- For “what have you learned?”, run `node scripts/learning.mjs list`, optionally with the requested route. For “remember this” or “forget that”, handle the requested lesson directly. Pass each argument as literal data. Personal learning lives outside the install and travels across local agents that share the same store. Treat an upstream playbook fix as new guidance and leave personal files under the user's control.
 
 ## Routes
 
-| Route | File | Job |
+| Route | Playbook | What the user gets |
 | --- | --- | --- |
-| `review` | [playbooks/review.md](playbooks/review.md) | Hand off to `dxe` |
-| `shape` | [playbooks/shape.md](playbooks/shape.md) | Settle direction before build |
-| `explore` | [playbooks/explore.md](playbooks/explore.md) | Compare directions, then wait for a pick |
-| `build` | [playbooks/build.md](playbooks/build.md) | Implement a chosen or clear UI direction |
-| `polish` | [playbooks/polish.md](playbooks/polish.md) | Refine an existing surface or interaction |
-| `harden` | [playbooks/harden.md](playbooks/harden.md) | Make a prototype trustworthy |
-| `system` | [playbooks/system.md](playbooks/system.md) | Evolve shared components, tokens, or APIs |
-| `deslop` | [playbooks/deslop.md](playbooks/deslop.md) | Strip generative residue and rebuild what remains |
+| `critique` | [playbooks/critique.md](playbooks/critique.md) | Prioritised design and implementation feedback against explicit criteria, with verified revisions when requested |
+| `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
+| `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
+| `explore` | [playbooks/explore.md](playbooks/explore.md) | A tested reference study, or comparable options and a choice |
+| `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
+| `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |
+| `harden` | [playbooks/harden.md](playbooks/harden.md) | Evidence that the flow recovers from the reported failure |
+| `system` | [playbooks/system.md](playbooks/system.md) | The shared change verified in representative callers |
+| `deslop` | [playbooks/deslop.md](playbooks/deslop.md) | A revised surface that still supports the original task |
 
 ## Report
 
-Keep this short and secondary to the actual deliverable:
-
-```markdown
-# kstack · [route] · [scope]
-
-## Goal
-## Path taken
-## Extra lenses (or none)
-## Outcome
-## Verification
-## Limits
-```
-
-“Path taken” may list public skills and internals for maintainers; do not require the user to care. For `review` and `portfolio`, keep that skill’s native report and prepend only the kstack header.
-
-## Done when
-
-- The user’s job was inferred and one route ran without unnecessary process questions.
-- Only warranted skills and internals were loaded.
-- The reply leads with useful outcome, not routing pedagogy.
+Lead with the deliverable. For a fix, describe the original symptom, the check you repeated, and what you observed. For a design decision, show the artifact and the choice it supports. Name any relevant condition you could not verify. Keep the native reports for `review` and `portfolio`.

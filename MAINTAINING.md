@@ -5,7 +5,7 @@ An Antigravity-native global plugin installed at `~/.gemini/config/plugins/kstac
 ## Upstream Bases (canonical machine state in `upstreams.json`)
 
 1. **`kstack` + `dxe`:** [`kemiljk/skills`](https://github.com/kemiljk/skills) (`main`)
-   - Pinned SHA: `aae922784bec23185fc570babc95a8a443c5d1ee` (Dec 3, 2026)
+   - Pinned SHA: `c291d9023c784ed7942dc5028060e6086194d8ba` (Dec 6, 2026)
    - Omitted non-web/portfolio skills: `dxe-apple-native-ui`, `dxe-android-native-ui`, `dxe-hiring-manager-bar` (+ `playbooks/portfolio.md`, `kstack/evals/`), `dxe-humane-functionalism`, `dxe-software-needs-hierarchy`.
 2. **`prototype` + `break-ui`:** [`emilkowalski/skills`](https://github.com/emilkowalski/skills) (`main`)
    - Pinned SHA: `f2a50de0df80919bea4a498af1c7d2b38bce5ebf` (Dec 2, 2026)
