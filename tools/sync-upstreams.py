@@ -82,6 +82,22 @@ def apply_integration_patches() -> None:
                 "| portfolio, hiring manager bar | `portfolio` |\n",
                 "",
             ),
+            (
+                ", reviewing a surface, or reviewing a portfolio)",
+                ", or reviewing a surface)",
+            ),
+            (
+                "`critique`, `review`, and `portfolio` are read-only",
+                "`critique` and `review` are read-only",
+            ),
+            (
+                "- A hiring assessment goes to `portfolio`. An explicit request to remove generative or generic interface residue goes to `deslop`.",
+                "- An explicit request to remove generative or generic interface residue goes to `deslop`.",
+            ),
+            (
+                "Keep the native reports for `review` and `portfolio`.",
+                "Keep the native report for `review`.",
+            ),
         ],
     )
     # Strip any portfolio route table row regardless of upstream description wording

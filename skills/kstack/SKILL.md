@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, critiquing a design against expectations, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, critiquing a design against expectations, or reviewing a surface) without naming a playbook or specialist."
 license: MIT
 ---
 
@@ -23,7 +23,7 @@ A kstack-only install includes the router and playbooks, not the public d×e ski
 5. **Public `dxe*` plus bundled `prototype` & `break-ui` only for leaf skills.** Never route `kk-*` or unbundled third-party UI skills.
 6. **Internals stay inside kstack.** Load them by relative path. Every other step is a public skill the user can also call directly.
 7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
-8. **Mutation follows the route.** `critique`, `review`, and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
+8. **Mutation follows the route.** `critique` and `review` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
 9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and offer the documented project-local install command if useful. Do not run an installer or change skill configuration without the user’s explicit approval. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
 10. **Lead with the outcome.** Summarise the actions that mattered, including changes made, and say what you could not verify. Name the route or specialist when it helps the user understand the result.
 
@@ -47,7 +47,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 - Theming, dark mode, and colour tokens go to `system`. A one-screen contrast problem goes to `polish`. If a one-screen theme bug turns out to be a shared token that was never remapped, finish the diagnosis in `polish`, then hand off to `system`.
 - Adding a new component to a shared library is `system`. Using an existing component in a screen is `build`.
 - Copy for a feature that is not built yet belongs in `shape` (with interface copy) or in `build` if the user is building it now.
-- A hiring assessment goes to `portfolio`. An explicit request to remove generative or generic interface residue goes to `deslop`.
+- An explicit request to remove generative or generic interface residue goes to `deslop`.
 - Wording inside the interface (labels, buttons, empty, error, and loading text) belongs in `polish` or the current route. Leave marketing and long-form writing, PR merges, deployment, dependency updates, and other repository maintenance to the relevant workflow. “Ship this” goes to `harden` when the job is making an interface ready for real use.
 
 | User intent (examples) | Route |
@@ -108,4 +108,4 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 
 ## Report
 
-Lead with the deliverable. For a fix, describe the original symptom, the check you repeated, and what you observed. For a design decision, show the artifact and the choice it supports. Name any relevant condition you could not verify. Keep the native reports for `review` and `portfolio`.
+Lead with the deliverable. For a fix, describe the original symptom, the check you repeated, and what you observed. For a design decision, show the artifact and the choice it supports. Name any relevant condition you could not verify. Keep the native report for `review`.
