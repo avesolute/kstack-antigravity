@@ -18,9 +18,12 @@ Make the flow trustworthy for real use. For a narrow fix, load the steps that ad
 
 | Trigger | Read |
 | --- | --- |
+| Real data, state combinations, or missing fields break a flow | [Exercise the component](../internals/component-states.md) through its caller, then repeat the failing input |
+| A moving target or clipped recovery action prevents completion | [Check layout stability](../internals/layout-stability.md) through recovery |
 | Shared component contracts must change to harden safely | Hand off remaining work to playbook `system` after noting the dependency |
 | People repeat setup or recovery often enough for the cost to add up | [`dxe-design-for-repetition`](../../dxe-design-for-repetition/SKILL.md) |
 | People miss the recovery action or cannot tell whether it worked | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |
+| People get stranded between roles, channels, or systems | [Trace the journey](../internals/journey.md) through the failed handoff and back to the task |
 | Motion or loading animation is part of the trust problem | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
 | Generated code took shortcuts that undermine trust | [`dxe-ai-output-judgement`](../../dxe-ai-output-judgement/SKILL.md) |
 | UI needs adversarial worst-case data & narrow-viewport stress testing | [`break-ui`](../../break-ui/SKILL.md) behind a dev-only toggle |

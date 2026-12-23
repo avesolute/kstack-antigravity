@@ -4,8 +4,8 @@
     "kstack": {
       "repo": "https://github.com/kemiljk/skills.git",
       "branch": "main",
-      "sha": "c291d9023c784ed7942dc5028060e6086194d8ba",
-      "committedAt": "2026-12-06",
+      "sha": "df63af923b30a9d796c31fab8813c832f2a20665",
+      "committedAt": "2026-12-23",
       "skillsSubdir": "skills",
       "omitSkills": [
         "dxe-apple-native-ui",
@@ -22,8 +22,8 @@
     "emil": {
       "repo": "https://github.com/emilkowalski/skills.git",
       "branch": "main",
-      "sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-      "committedAt": "2026-12-02",
+      "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "committedAt": "2026-12-17",
       "skillsSubdir": "skills",
       "includeSkills": [
         "prototype",
