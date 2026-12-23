@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, or leaves routing open for a product or UI job such as shaping direction, researching UI patterns, explaining visual effects, previewing component states, stress-testing layouts, exploring options, testing a design assumption, building, polishing, hardening, evolving a design system, removing template residue, auditing unnecessary code, critiquing or reviewing a surface, or reviewing a portfolio."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, or leaves routing open for a product or UI job such as shaping direction, researching UI patterns, explaining visual effects, previewing component states, stress-testing layouts, exploring options, testing a design assumption, building, polishing, hardening, evolving a design system, removing template residue, auditing unnecessary code, or critiquing or reviewing a surface."
 license: MIT
 ---
 
@@ -44,7 +44,6 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 - A question about the current state (“is this ready to ship?”, “is this accessible?”, “what’s wrong with it?”) is `review`. A request to change something goes to the route that owns the change. When the user asks how to do something rather than to do it, run that route’s guidance and answer without editing.
 - A request to assess an existing screen or component library is `review`. Use `review` for a PR-wide UI assessment, scoped to the diff and affected callers. Use `dxe quick` within `review` to check one named behaviour. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
 - Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. Use `polish` for a bounded fix to an existing surface, including responsive layout, focus and input behaviour, or motion. Start with the reported state. If the fix requires changing a shared contract, hand off to `system`.
-- Use `validate` when the deliverable is evidence or a test plan for a specific assumption about what people need, notice, understand, find, or can complete. When the test is a small part of shaping or critique, keep it with that playbook. A named behaviour or regression check belongs in `review`.
 - A screen that is hard to scan, too busy, has vague wording, or feels slow is `polish` with the matching trigger, unless the user wants an assessment rather than a change. For “feels slow”, measure before choosing between perceived performance, motion, and real load cost.
 - “This feels cheap” or “generic” goes to `deslop` when the problem is template residue, and to `polish` when it is how motion or a control feels.
 - Theming, dark mode, and colour tokens go to `system`. A one-screen contrast problem goes to `polish`. If a one-screen theme bug turns out to be a shared token that was never remapped, finish the diagnosis in `polish`, then hand off to `system`.
@@ -65,7 +64,6 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
 | verify a named UI change, check focus or a breakpoint after a fix | `review` in `dxe quick` mode |
 | what should this be, settle direction, intention | `shape` |
-| test a design assumption, plan a usability study, interpret observations for a design decision | `validate` |
 | show options, explore directions, live clickable variants | `explore` (or `prototype` for live A/B/C picker) |
 | build, implement, add this UI, make this screen | `build` |
 | fix this focus ring, menu alignment, responsive overflow, motion, or interaction feel | `polish` |
@@ -109,7 +107,6 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 | `critique` | [playbooks/critique.md](playbooks/critique.md) | Prioritised design and implementation feedback against explicit criteria, with verified revisions when requested |
 | `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
-| `validate` | [playbooks/validate.md](playbooks/validate.md) | A design decision tied to evidence, or a test plan for the evidence still needed |
 | `explore` | [playbooks/explore.md](playbooks/explore.md) | Visual references, a moodboard, a sourced recommendation, an explanation, a state preview, a reference study, or comparable directions |
 | `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
 | `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |

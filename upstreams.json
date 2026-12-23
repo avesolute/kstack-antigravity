@@ -12,10 +12,17 @@
         "dxe-android-native-ui",
         "dxe-hiring-manager-bar",
         "dxe-humane-functionalism",
-        "dxe-software-needs-hierarchy"
+        "dxe-software-needs-hierarchy",
+        "dxe-intentional-craft",
+        "dxe-interrogate-animation",
+        "dxe-fluid-design",
+        "dxe-design-system-evolution",
+        "dxe-design-engineering",
+        "dxe-product-delight"
       ],
       "omitPaths": [
         "skills/kstack/playbooks/portfolio.md",
+        "skills/kstack/playbooks/validate.md",
         "skills/kstack/evals"
       ]
     },

@@ -83,8 +83,16 @@ def apply_integration_patches() -> None:
                 "",
             ),
             (
-                ", reviewing a surface, or reviewing a portfolio)",
-                ", or reviewing a surface)",
+                ", critiquing or reviewing a surface, or reviewing a portfolio.",
+                ", or critiquing or reviewing a surface.",
+            ),
+            (
+                "| test a design assumption, plan a usability study, interpret observations for a design decision | `validate` |\n",
+                "",
+            ),
+            (
+                "- Use `validate` when the deliverable is evidence or a test plan for a specific assumption about what people need, notice, understand, find, or can complete. When the test is a small part of shaping or critique, keep it with that playbook. A named behaviour or regression check belongs in `review`.\n",
+                "",
             ),
             (
                 "`critique`, `review`, and `portfolio` are read-only",
@@ -100,17 +108,17 @@ def apply_integration_patches() -> None:
             ),
         ],
     )
-    # Strip any portfolio route table row regardless of upstream description wording
+    # Strip portfolio and validate route table rows regardless of upstream wording
     kstack_text = kstack_md.read_text(encoding="utf-8")
     kstack_clean = re.sub(
-        r"^\| `portfolio` \| \[playbooks/portfolio\.md\]\(playbooks/portfolio\.md\) \|.*\n",
+        r"^\| `(?:portfolio|validate)` \| \[playbooks/(?:portfolio|validate)\.md\]\(playbooks/(?:portfolio|validate)\.md\) \|.*\n",
         "",
         kstack_text,
         flags=re.MULTILINE,
     )
     if kstack_clean != kstack_text:
         kstack_md.write_text(kstack_clean, encoding="utf-8")
-        print(f"patched {kstack_md.relative_to(ROOT)} (stripped portfolio route)")
+        print(f"patched {kstack_md.relative_to(ROOT)} (stripped omitted routes)")
 
     explore_md = ROOT / "skills" / "kstack" / "playbooks" / "explore.md"
     patch_file(
@@ -166,6 +174,30 @@ def apply_integration_patches() -> None:
             ],
             marker="../../break-ui/SKILL.md",
         )
+
+    shape_md = ROOT / "skills" / "kstack" / "playbooks" / "shape.md"
+    patch_file(
+        shape_md,
+        [
+            (
+                " If the main deliverable is the test or its findings, hand that work to [validate](validate.md).",
+                "",
+            )
+        ],
+    )
+
+    system_md = ROOT / "skills" / "kstack" / "playbooks" / "system.md"
+    patch_file(
+        system_md,
+        [
+            (
+                "1. Read [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) and decide the bounded change, compatibility stance, and migration shape.\n"
+                "2. Read [`dxe-design-engineering`](../../dxe-design-engineering/SKILL.md) and map the change onto existing tokens, primitives, and code structure.",
+                "1. Decide the bounded change, compatibility stance, and migration shape across existing callers.\n"
+                "2. Map the change onto existing tokens, primitives, and code structure.",
+            )
+        ],
+    )
 
     doctor_mjs = ROOT / "skills" / "kstack" / "scripts" / "doctor.mjs"
     patch_file(

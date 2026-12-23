@@ -6,8 +6,8 @@ Document or evolve shared components, tokens, variants, or APIs with compatibili
 
 For a requested guide or component index, trace public exports into working callers. Show how to find and import the right primitive, choose a variant and semantic tokens, and recognise any deprecated path. Verify an example against the current API and representative usage. For guidance alone, stop after checking the examples and leave components, lint rules, and installed skills unchanged.
 
-1. Read [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) and decide the bounded change, compatibility stance, and migration shape.
-2. Read [`dxe-design-engineering`](../../dxe-design-engineering/SKILL.md) and map the change onto existing tokens, primitives, and code structure.
+1. Decide the bounded change, compatibility stance, and migration shape across existing callers.
+2. Map the change onto existing tokens, primitives, and code structure.
 3. When the change touches behaviour or states, read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) and lock what the shared piece promises. Skip it for token-only or visual-only changes.
 4. Read [`dxe`](../../dxe/SKILL.md) and run a bounded verify pass on in-scope consumers (not an exhaustive product audit unless requested).
 
